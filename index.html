@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlashLearn - A modern flashcard learning and quiz application">
+    <title>FlashLearn | Smart Study</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">✦</span>
+            <span>FlashLearn</span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <button class="nav-btn active" data-view="dashboard">
+            <span>⌂</span> Dashboard
+        </button>
+
+        <button class="nav-btn" data-view="study">
+            <span>▤</span> Flashcards
+        </button>
+
+        <button class="nav-btn" data-view="quiz">
+            <span>◎</span> Quiz Mode
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span>💡</span>
+                <strong>Keep learning!</strong>
+                <p>Small steps create big results.</p>
+            </div>
+            <p class="version">FlashLearn v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p>Your personal learning space</p>
+            </div>
+            <button class="primary-btn" id="header-add-btn">
+                + Add Flashcard
+            </button>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard-view" class="view">
+
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+                    <h1>Learn something new today. 👋</h1>
+                    <p>Build knowledge, one flashcard at a time.</p>
+                </div>
+                <div class="welcome-icon">🎓</div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-icon purple">▤</span>
+                    <p>Total Flashcards</p>
+                    <h2 id="total-stat">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon green">✓</span>
+                    <p>Cards Reviewed</p>
+                    <h2 id="reviewed-stat">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <span class="stat-icon orange">🏆</span>
+                    <p>Best Quiz Score</p>
+                    <h2 id="best-stat">0%</h2>
+                </article>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick Study</h3>
+                            <p>Continue learning your flashcards.</p>
+                        </div>
+                        <span>📚</span>
+                    </div>
+
+                    <div class="quick-card">
+                        <div class="quick-icon">🧠</div>
+                        <h3>Ready to study?</h3>
+                        <p>Review your flashcards and improve your knowledge.</p>
+                        <button class="primary-btn" data-go="study">
+                            Start Studying →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Learning Progress</h3>
+                            <p>Your reviewed flashcards.</p>
+                        </div>
+                        <span>📈</span>
+                    </div>
+
+                    <div class="progress-number">
+                        <strong id="progress-percent">0%</strong>
+                        <span>Reviewed</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-bar"></div>
+                    </div>
+
+                    <p class="progress-description" id="progress-description">
+                        Start studying to track your progress.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="panel recent-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Your Flashcards</h3>
+                        <p>Recently added learning cards.</p>
+                    </div>
+                    <button class="text-btn" data-go="study">View all →</button>
+                </div>
+                <div id="recent-list"></div>
+            </div>
+
+        </section>
+
+
+        <!-- FLASHCARD STUDY -->
+
+        <section id="study-view" class="view hidden">
+
+            <div class="section-intro">
+                <div>
+                    <h1>My Flashcards</h1>
+                    <p>Manage your questions and study at your own pace.</p>
+                </div>
+                <button class="primary-btn" id="add-card-btn">
+                    + New Card
+                </button>
+            </div>
+
+            <div class="search-row">
+                <input id="search-input" type="search"
+                    placeholder="Search questions or answers..."
+                    aria-label="Search flashcards">
+                <span id="card-count">0 cards</span>
+            </div>
+
+            <div id="study-empty" class="empty-state hidden">
+                <div>📚</div>
+                <h3>No flashcards found</h3>
+                <p>Add a card or try another search.</p>
+            </div>
+
+            <div class="study-layout">
+
+                <div class="flashcard-area">
+                    <div class="study-counter" id="study-counter">Card 0 of 0</div>
+
+                    <button id="flashcard" class="flashcard" type="button"
+                        aria-label="Reveal flashcard answer">
+                        <span class="card-label" id="card-label">QUESTION</span>
+                        <span class="card-content" id="card-content">
+                            Your question will appear here.
+                        </span>
+                        <span class="card-hint" id="card-hint">
+                            Click to reveal answer
+                        </span>
+                    </button>
+
+                    <div class="card-controls">
+                        <button id="prev-btn" class="secondary-btn">← Previous</button>
+                        <button id="next-btn" class="secondary-btn">Next →</button>
+                    </div>
+
+                    <div class="card-actions">
+                        <button id="edit-btn" class="text-btn">✎ Edit</button>
+                        <button id="delete-btn" class="text-btn danger">⌫ Delete</button>
+                        <button id="shuffle-btn" class="text-btn">🔀 Shuffle</button>
+                    </div>
+                </div>
+
+                <div class="study-info panel">
+                    <h3>Study Tips</h3>
+                    <p>Try to remember the answer before revealing it.</p>
+                    <div class="tip-item">💭 Think before revealing.</div>
+                    <div class="tip-item">🔁 Repeat difficult cards.</div>
+                    <div class="tip-item">🎯 Take quizzes to test yourself.</div>
+                    <button class="primary-btn full-btn" data-go="quiz">
+                        Start Quiz →
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUIZ -->
+
+        <section id="quiz-view" class="view hidden">
+
+            <div class="section-intro">
+                <div>
+                    <h1>Quiz Challenge</h1>
+                    <p>Test what you have learned.</p>
+                </div>
+            </div>
+
+            <div class="quiz-panel panel">
+
+                <div id="quiz-start" class="quiz-screen">
+                    <div class="quiz-emoji">🏆</div>
+                    <h2>Ready for a challenge?</h2>
+                    <p>Answer your flashcard questions and check your score.</p>
+                    <button id="start-quiz-btn" class="primary-btn">
+                        Start Quiz →
+                    </button>
+                </div>
+
+                <div id="quiz-question-screen" class="quiz-screen hidden">
+                    <div class="quiz-top">
+                        <span id="quiz-number">Question 1 of 5</span>
+                        <span id="quiz-score">Score: 0</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="quiz-progress"></div>
+                    </div>
+
+                    <h2 id="quiz-question"></h2>
+
+                    <label for="quiz-answer">Your Answer</label>
+                    <input id="quiz-answer" type="text"
+                        placeholder="Type your answer..."
+                        autocomplete="off">
+
+                    <p id="quiz-feedback" role="status" aria-live="polite"></p>
+
+                    <button id="check-answer-btn" class="primary-btn full-btn">
+                        Check Answer
+                    </button>
+
+                    <button id="next-question-btn"
+                        class="primary-btn full-btn hidden">
+                        Next Question →
+                    </button>
+                </div>
+
+                <div id="quiz-result" class="quiz-screen hidden">
+                    <div class="quiz-emoji">🎉</div>
+                    <h2>Quiz Completed!</h2>
+                    <div id="final-score" class="final-score">0%</div>
+                    <p id="final-message"></p>
+                    <button id="restart-quiz-btn" class="primary-btn">
+                        Try Again ↻
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="panel history-panel">
+                <h3>Quiz Statistics</h3>
+                <div class="history-grid">
+                    <div>
+                        <span>Total Attempts</span>
+                        <strong id="attempts-stat">0</strong>
+                    </div>
+                    <div>
+                        <span>Best Score</span>
+                        <strong id="history-best">0%</strong>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+
+<!-- ADD / EDIT MODAL -->
+
+<div id="card-modal" class="modal hidden">
+    <div class="modal-box">
+
+        <div class="modal-heading">
+            <div>
+                <h2 id="modal-title">Add Flashcard</h2>
+                <p>Create a question and its answer.</p>
+            </div>
+            <button id="close-modal" class="close-btn" aria-label="Close">×</button>
+        </div>
+
+        <form id="card-form">
+            <label for="question-input">Question</label>
+            <textarea id="question-input" required maxlength="300"
+                placeholder="Enter your question..."></textarea>
+
+            <label for="answer-input">Answer</label>
+            <textarea id="answer-input" required maxlength="1000"
+                placeholder="Enter your answer..."></textarea>
+
+            <div class="modal-actions">
+                <button type="button" id="cancel-btn" class="secondary-btn">
+                    Cancel
+                </button>
+                <button type="submit" class="primary-btn" id="save-btn">
+                    Save Flashcard
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
